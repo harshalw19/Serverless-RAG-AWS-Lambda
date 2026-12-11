@@ -1,0 +1,58 @@
+HARSHAL WARUKAR
+Nagpur, Maharashtra, India
++91 9766629195 | harshalwarukar12@gmail.com
+LinkedIn : https:// | GitHub | Portfolio
+
+PROFESSIONAL SUMMARY
+DevOps/SRE engineer with 2+ years of experience running payment platforms on Kubernetes (GKE and EKS). Skilled in Helm deployments, monitoring with Prometheus, Grafana, and Splunk, on-call incident triage, and root cause analysis. Strong focus on automating repetitive tasks using Terraform, Jenkins, Python, and Shell. Also uses AI tools to summarize monitoring data and draft runbooks, validating outputs before use.
+
+TECHNICAL SKILLS
+- Containers & Orchestration: Docker, Docker Compose, Kubernetes (GKE, EKS), Helm, Argo CD
+- Monitoring: Prometheus, Grafana, Splunk, AWS CloudWatch
+- Cloud: AWS (EKS, ECR, EC2, VPC, IAM, ALB, Lambda, CloudFront, Route 53, Auto Scaling, S3, EBS, EFS, SQS, SNS), GCP (GKE, Pub/Sub, Persistent Volumes)
+- Infrastructure & Automation: Terraform, CloudFormation, Ansible, Python, Shell
+- CI/CD: Jenkins, GitHub Actions, Git, Maven, SonarQube
+- Networking & Security: VPC design, security groups, NAT, VPN, TLS/SSL, RBAC, DNS, load balancing, Nginx
+- Data & Messaging: MongoDB, RDS (MariaDB), RabbitMQ
+- Process: ServiceNow, Jira, Agile/Scrum
+- Languages: Python, Java, JavaScript
+- Learning: n8n, LangGraph, LangChain
+
+PROFESSIONAL EXPERIENCE
+Software Engineer (DevOps) | Tenarai | Sept 2024 - Present
+- Managed 12 microservices on Kubernetes (GKE and EKS) across two clusters (primary and DR) and four environments (Dev, QA, Pre-prod, Prod), overseeing Helm deployments, scaling, and overall system stability under the team change process.
+- Participated in the on-call rotation, triaging production incidents, identifying root causes, documenting findings in ServiceNow, and escalating issues to the relevant development teams with actionable details.
+- Built a Splunk dashboard for real-time transaction flow and counts, and created Prometheus and Grafana dashboards with alert rules tuned for both test and production metrics.
+- Restored accidentally deleted CronJobs through a Helm rollback 1-2 hours before their next scheduled run; afterward, restricted delete permissions with RBAC and documented a runbook for similar incidents.
+- Automated infrastructure and delivery workflows using Terraform for compute, networking, and storage, along with Jenkins pipelines and Python/Shell scripts for routine operations.
+- Worked with GCP Persistent Volumes, RabbitMQ, and Pub/Sub. Used AI tools to draft runbooks from monitoring data and reviewed them against data-handling rules.
+
+DevOps Engineer Intern | Softtronix | Dec 2023 - May 2024
+- Built Docker and Jenkins CI/CD automation that standardized build and deployment steps and reduced release time.
+- Configured firewall rules and hardening measures, resolved container networking issues, and supported monitoring setup.
+
+PROJECTS
+MERN Microservices Marketplace on AWS EKS | https://github.com/harshalw19/bidauc-backend-mircoservices
+- Designed and deployed a cloud-native microservices marketplace on AWS EKS with auto-scaling, service discovery, and multi-tenancy using namespaces and resource quotas.
+- Provisioned EKS, VPC, security groups, and MongoDB Atlas using Terraform and automated deployments with Ansible.
+- Implemented GitOps CI/CD with Jenkins and Argo CD for automated Docker builds, Kubernetes deployments, and rollbacks.
+- Built a Prometheus and Grafana stack for metrics, dashboards, and alerting to proactively detect incidents across microservices.
+- Managed Kubernetes workloads using Helm charts for repeatable, version-controlled, multi-environment releases with ConfigMaps and Secrets for secure configuration.
+- Developed the Node.js/React application with JWT authentication, RBAC, and Razorpay payment integration.
+
+AWS 3-Tier Java Application Deployment | https://github.com/harshalw19/vprofile-project
+- Deployed a highly available, fault-tolerant Java 3-tier application on AWS using EC2, VPC, RDS (MariaDB), ALB, Route 53, and Auto Scaling Groups.
+- Designed a secure VPC with public and private subnets, hosting RDS and backend services in private subnets to enforce network security.
+- Automated builds with Maven, JUnit tests, and SonarQube static code analysis for code quality enforcement.
+- Set up AWS CloudWatch dashboards, metrics, and alarms for performance tracking and faster incident diagnosis.
+
+CERTIFICATIONS
+- Microsoft Certified: Azure Fundamentals (AZ-900)
+- Generative AI Leader - Google
+- AWS Solutions Architect - In Progress (Target: January 2027)
+- Certified Kubernetes Administrator (CKA) - In Progress (Target: January 2027)
+
+EDUCATION
+B.Tech in Electronics and Telecommunication Engineering
+SB Jain Institute of Technology Management and Research
+CGPA: 8.34/10

@@ -1,31 +1,34 @@
-import os
 import re
-from pathlib import Path
+from functools import lru_cache
 
 from pinecone import Pinecone, TextQuery
 from langchain.chat_models import init_chat_model
 from langchain_core.prompts import ChatPromptTemplate
-from dotenv import load_dotenv
 
-load_dotenv()
+from settings import INDEX_NAME, MODEL_ID, NAMESPACE, get_pinecone_api_key
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-2-lite-v1:0")
-BASE_DIR = Path(__file__).resolve().parent
-PINECONE_API_KEY = os.environ["PINECONE_API_KEY"]
-INDEX_NAME = "hw-ppf-chat-index"
-NAMESPACE = "resume"
 
-# Open the Pinecone doc index created from the resume.
-pc = Pinecone(api_key=PINECONE_API_KEY)
-if not pc.has_index(INDEX_NAME):
-    raise ValueError(f"Pinecone index '{INDEX_NAME}' does not exist.")
-index = pc.index(INDEX_NAME)
+# Clients are created lazily on first use and cached for the life of the
+# process. On Lambda that means once per container (reused across warm
+# invocations), and importing this module never makes a network call.
+@lru_cache(maxsize=1)
+def get_index():
+    pc = Pinecone(api_key=get_pinecone_api_key())
+    if not pc.has_index(INDEX_NAME):
+        raise ValueError(f"Pinecone index '{INDEX_NAME}' does not exist.")
+    return pc.index(INDEX_NAME)
 
-model = init_chat_model(
-    MODEL_ID,
-    model_provider="bedrock_converse",
-    temperature=0,
-)
+
+@lru_cache(maxsize=1)
+def get_model():
+    # Region comes from AWS_REGION (set automatically on Lambda) or the
+    # local AWS profile.
+    return init_chat_model(
+        MODEL_ID,
+        model_provider="bedrock_converse",
+        temperature=0,
+    )
+
 
 prompt = ChatPromptTemplate.from_template(
     """
@@ -50,7 +53,7 @@ def format_response(response: str) -> str:
 
 
 def rag_answer(question: str) -> str:
-    results = index.documents.search(
+    results = get_index().documents.search(
         namespace=NAMESPACE,
         top_k=3,
         score_by=[TextQuery(query=question, fields=["chunk_text"])],
@@ -66,7 +69,7 @@ def rag_answer(question: str) -> str:
     if not context:
         context = "No relevant resume context was found in the Pinecone index."
 
-    chain = prompt | model
+    chain = prompt | get_model()
     response = chain.invoke({"context": context, "question": question}).content
     return format_response(response)
 

@@ -1,15 +1,7 @@
-
-import os
-
-from dotenv import load_dotenv
 from pinecone import Pinecone
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# Load environment variables
-load_dotenv()
-
-PINECONE_API_KEY = os.environ["PINECONE_API_KEY"]
-INDEX_NAME = "hw-ppf-chat-index"
+from settings import INDEX_NAME, NAMESPACE, get_pinecone_api_key
 
 # Load documents
 with open("resume.txt", "r", encoding="utf-8") as f:
@@ -23,7 +15,7 @@ splitter = RecursiveCharacterTextSplitter(
 chunks = splitter.create_documents(docs)
 
 # Connect to Pinecone
-pc = Pinecone(api_key=PINECONE_API_KEY)
+pc = Pinecone(api_key=get_pinecone_api_key())
 if not pc.has_index(INDEX_NAME):
     raise ValueError(f"Pinecone index '{INDEX_NAME}' does not exist.")
 
@@ -39,6 +31,6 @@ for i, chunk in enumerate(chunks):
         "chunk_text": chunk.page_content,
     })
 
-index.documents.upsert(namespace="resume", documents=documents)
+index.documents.upsert(namespace=NAMESPACE, documents=documents)
 
 print(f"Successfully indexed {len(documents)} chunks in Pinecone!")

@@ -1,0 +1,4 @@
+# Local development and the one-off indexing script (not needed on Lambda).
+-r requirements.txt
+uvicorn==0.56.0
+langchain-text-splitters==1.2.0

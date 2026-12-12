@@ -1,0 +1,13 @@
+# Runtime dependencies for the API (this is what goes into the Lambda package).
+# boto3/botocore are pinned explicitly instead of relying on the copy bundled
+# with the Lambda Python runtime, so local and Lambda behave the same.
+fastapi==0.168.0
+mangum==0.22.0
+pydantic==2.14.4
+pinecone==11.0.0
+langchain==1.6.0
+langchain-core==1.9.4
+langchain-aws==1.10.3
+boto3==1.44.23
+botocore==1.44.23
+python-dotenv==1.2.4

@@ -1,11 +1,10 @@
-import os
-
 from pinecone import Pinecone
 
-index_name = os.getenv("PINECONE_INDEX_NAME", "hw-ppf-chat-index")
-client = Pinecone(api_key="pcsk_wokRV_5H9WMiidumkBgrZm41gvFiyBGoteqgwihbRAGJ71MjmQzctbQpsXQqxQvS9AFGc")
-index = client.Index(index_name)
+from settings import INDEX_NAME, get_pinecone_api_key
+
+client = Pinecone(api_key=get_pinecone_api_key())
+index = client.index(INDEX_NAME)
 
 
 if __name__ == "__main__":
-    print(f"Connected to Pinecone index: {index_name}")
+    print(f"Connected to Pinecone index: {INDEX_NAME}")
